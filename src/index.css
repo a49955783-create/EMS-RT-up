@@ -1,0 +1,48 @@
+/* Base */
+:root{
+  --bg:#0b1220; --fg:#e5e7eb; --muted:#a3a3a3; --border:#1f2937;
+  --primary:#7c3aed; --danger:#ef4444;
+}
+*{ box-sizing:border-box; }
+html,body,#root{ height:100%; }
+body{ margin:0; font-family: system-ui, 'Noto Kufi Arabic', Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--fg); }
+
+/* Header with fixed logos */
+.fixed-header{ position:relative; }
+.logo{ position:fixed; top:12px; width:100px; height:auto; object-fit:contain; z-index:60; pointer-events:none; }
+.logo.left{ left:12px; }
+.logo.right{ right:12px; }
+.title{ text-align:center; padding-inline:120px; margin:16px 0 0; font-size:22px; }
+
+/* Layout spacing so content isn't hidden under logos */
+.page{ min-height:100%; }
+body{ padding-top:100px; }
+
+.container{ width:min(1100px,96vw); margin:0 auto; padding:12px; display:grid; gap:12px; }
+.row{ display:flex; gap:10px; align-items:center; }
+.field{ flex:1 1 300px; }
+label{ display:block; color:var(--muted); font-size:12px; margin:4px 2px; }
+.input,.select,.textarea{ width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:12px; background:transparent; color:var(--fg); }
+.textarea{ min-height:140px; }
+
+.btn{ padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:transparent; color:var(--fg); cursor:pointer; }
+.btn.primary{ background:var(--primary); border-color:transparent; }
+.btn.danger{ background:var(--danger); border-color:transparent; color:#fff; }
+
+.items{ width:100%; border-collapse:collapse; border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+.items th, .items td{ padding:8px 10px; border-top:1px solid var(--border); }
+.items thead th{ background:rgba(148,163,184,0.1); }
+
+.toast{ opacity:0; transform:translateY(-6px); transition:opacity .2s, transform .2s; color:#16a34a; font-weight:700;
+        text-shadow:0 0 8px rgba(34,197,94,.85); border:1px solid rgba(34,197,94,.6); border-radius:10px; padding:2px 8px; margin-inline-start:8px; }
+.toast.show{ opacity:1; transform:translateY(0); }
+
+/* Mobile fixes requested */
+@media (max-width:600px){
+  .row{ flex-direction:column; gap:6px; }
+  .field{ width:100%; }
+  .input,.select{ min-height:44px; font-size:15px; } /* الاسم الأخضر = نفس ارتفاع الكود */
+  .title{ padding-inline:96px; font-size:18px; }
+  body{ padding-top:86px; }
+  .logo{ width:74px; top:8px; }
+}
